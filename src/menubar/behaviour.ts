@@ -95,7 +95,9 @@ export const MENUBAR_BEHAVIOUR = String.raw`;(function () {
     header.setAttribute('data-session-state', logged ? 'authenticated' : 'guest')
     var nameEl = header.querySelector('[data-account-name]')
     var handleEl = header.querySelector('[data-account-handle]')
-    if (nameEl) nameEl.textContent = name || 'Your account'
+    var defaultName =
+      (nameEl && nameEl.getAttribute('data-default-name')) || 'Your account'
+    if (nameEl) nameEl.textContent = name || defaultName
     if (handleEl) {
       var h = handle ? String(handle).replace(/^@/, '') : ''
       handleEl.textContent = h ? '@' + h : ''

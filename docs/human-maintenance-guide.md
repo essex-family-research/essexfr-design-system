@@ -70,7 +70,7 @@ All Menubar v11, mobile panel and account navigation come from
 `src/navigation/config.ts`; renderers only read that configuration.
 
 1. Edit the relevant entry under `primary`, `megas.collections`,
-   `megas.mysteries`, `account`/labels or `footer` in
+   `megas.mysteries`, `labels` or `footer` in
    `src/navigation/config.ts`.
 2. Preserve PR #12 relative `/maps/` and `/wills/` targets unless an owner
    approval changes navigation.

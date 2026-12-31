@@ -152,6 +152,11 @@ export function validateHref(href: string, context = 'link'): string {
   if (/[\u0000-\u001f\u007f\s]/.test(value)) {
     throw new Error(`${context}: href contains whitespace or control characters`)
   }
+  // Browsers normalise backslashes to slashes in URLs, so "/\evil.example"
+  // would become a protocol-relative off-site URL. Reject backslashes entirely.
+  if (value.includes('\\')) {
+    throw new Error(`${context}: backslashes are not allowed in URLs`)
+  }
   if (value.startsWith('/')) {
     if (value.startsWith('//'))
       throw new Error(`${context}: protocol-relative URLs are not allowed`)

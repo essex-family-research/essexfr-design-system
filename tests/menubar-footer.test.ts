@@ -94,7 +94,7 @@ test('guest Menubar v11 matches labels, panels, ARIA/inert contract and active s
   assert.ok(html.includes('href="/wills/"'))
   assert.ok(html.includes('Explore Collections'))
   assert.ok(html.includes('How to read a will'))
-  assert.ok(html.includes('data-account-name>Your account<'))
+  assert.ok(html.includes('data-account-name data-default-name="Your account">Your account<'))
   assert.ok(html.includes('data-account-handle hidden'))
   assert.ok(html.includes('<svg'))
   assert.equal(html.includes('&#9776;'), false)
@@ -107,7 +107,7 @@ test('authenticated Menubar renders real session state, name/handle and sign-out
   const html = astro.renderMenubar(authModel)
   assert.match(html, /data-session-state="authenticated"/)
   assert.match(html, /data-menubar-session="[^"]*Ada Lovelace/)
-  assert.ok(html.includes('data-account-name>Ada Lovelace<'))
+  assert.ok(html.includes('data-default-name="Your account">Ada Lovelace<'))
   assert.ok(html.includes('data-account-handle>@ada<'))
   assert.ok(html.includes('href="/auth/sign-out">Sign Out</a>'))
   assert.match(html, /class="signin" href="\/account\/profile">Profile<\/a>/)
@@ -134,7 +134,7 @@ test('Menubar and Footer renderers escape untrusted session/label text', async (
       name: '<script>alert("x")</script>',
       handle: '"><img src=x onerror=alert(1)>',
     },
-    labels: { signIn: '<b>Bad</b>', signOut: '<i>Out</i>' },
+    labels: { signIn: '<b>Bad</b>', signOut: '<i>Out</i>', accountHeading: '<em>Akaun</em>' },
   }
   const html = astro.renderMenubar(hostile)
   assert.equal(html.includes('<script>'), false)
@@ -143,6 +143,9 @@ test('Menubar and Footer renderers escape untrusted session/label text', async (
   assert.ok(html.includes('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;'))
   assert.ok(html.includes('&lt;i&gt;Out&lt;/i&gt;'))
   assert.ok(html.includes('&quot;&gt;&lt;img src=x onerror=alert(1)&gt;'))
+  assert.ok(html.includes('data-default-name="&lt;em&gt;Akaun&lt;/em&gt;"'))
+  assert.ok(html.includes('<p class="kicker">&lt;em&gt;Akaun&lt;/em&gt;</p>'))
+  assert.ok(astro.menubarScript.includes('data-default-name'))
 })
 
 test('unsafe auth URLs and inconsistent session models are rejected', async () => {
@@ -157,6 +160,11 @@ test('unsafe auth URLs and inconsistent session models are rejected', async () =
     auth: { ...guestModel.auth, communityUrl: '//evil.example/community' },
   }
   assert.throws(() => astro.renderMenubar(protocolRelative), /protocol-relative/)
+  const backslashRelative: ChromeModel = {
+    ...guestModel,
+    auth: { ...guestModel.auth, communityUrl: '/\\evil.example/community' },
+  }
+  assert.throws(() => astro.renderMenubar(backslashRelative), /backslashes are not allowed/)
   const guestWithName: ChromeModel = {
     ...guestModel,
     session: { state: 'guest', name: 'Fake User' },
