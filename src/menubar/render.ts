@@ -103,7 +103,6 @@ function renderMobilePanel(
   config: NavigationConfig,
   model: ChromeModel,
   labels: ChromeLabels,
-  renderIcon: IconRenderer,
 ): string {
   const collections = config.megas.collections
   const mysteries = config.megas.mysteries
@@ -167,7 +166,6 @@ export function renderMenubarFromConfig(
 ): string {
   assertValidChromeModel(model)
   const labels = modelLabels(config, model)
-  const display = sessionDisplay(model, labels)
   const authenticated = model.session.state === 'authenticated'
   const sessionAttribute = authenticated
     ? JSON.stringify({
@@ -183,7 +181,7 @@ export function renderMenubarFromConfig(
     .map((mega) => renderMega(mega, model))
     .join('\n  ')
   const accountMega = renderAccountMega(model, labels)
-  const mobilePanel = renderMobilePanel(config, model, labels, renderIcon)
+  const mobilePanel = renderMobilePanel(config, model, labels)
   const avatarIcon = renderIcon('account', { size: 19 })
   const menuIcon = renderIcon('menu', { size: 22 })
   return `<header id="top" class="site-header" data-menubar data-menubar-session="${escapeAttribute(sessionAttribute)}" data-session-state="${authenticated ? 'authenticated' : 'guest'}">

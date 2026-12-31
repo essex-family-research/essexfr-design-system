@@ -259,7 +259,7 @@ export const FOOTER_CONFIG = ${stableStringify(navigationConfig.footer)}
 
 export const FOOTER_CSS = \`${toTemplateLiteral(normalizeArtifactText(footerCssText))}\`
 
-export function renderFooter(model) {
+export function renderFooter(_model) {
   return renderFooterFromConfig(FOOTER_CONFIG)
 }
 `,
