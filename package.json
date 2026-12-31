@@ -1,0 +1,28 @@
+{
+  "name": "essexfr-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Canonical shared design system for Essex Family Research",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "generate": "npm run build && node build/src/generator/generate.js",
+    "check": "npm run build && node build/src/generator/generate.js --check",
+    "test": "npm run build && node --test build/tests/*.test.js",
+    "format": "prettier --write \"src/**/*.{ts,css}\" \"tests/**/*.ts\" \"docs/**/*.md\" \"*.md\" \"*.json\" \"*.mjs\" \".github/**/*.yml\"",
+    "format:check": "prettier --check \"src/**/*.{ts,css}\" \"tests/**/*.ts\" \"docs/**/*.md\" \"*.md\" \"*.json\" \"*.mjs\" \".github/**/*.yml\"",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "export:pin": "npm run build && node build/src/consumer/export-pin.js",
+    "verify": "npm run format:check && npm run lint:css && npm test && npm run check"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.0",
+    "prettier": "3.6.2",
+    "stylelint": "16.23.1",
+    "stylelint-config-standard": "39.0.1",
+    "typescript": "5.9.3"
+  }
+}

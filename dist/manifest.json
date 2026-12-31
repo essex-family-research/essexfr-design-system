@@ -1,0 +1,98 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1356,
+      "path": "adapters/astro.mjs",
+      "sha256": "e35c6b133037529e5a34652b11a6780d336a5a2f983b972aa0991839405cbc5b"
+    },
+    {
+      "bytes": 1361,
+      "path": "adapters/worker.mjs",
+      "sha256": "68ccf3f9dea62fc1b7c8c0d7db5c86b09dace78d5a12d8801245c05c4bfcaf69"
+    },
+    {
+      "bytes": 20066,
+      "path": "check-design-system.mjs",
+      "sha256": "962bfbcedf4601682042f111c61e0dcf49775b86036015c63d26f99a71af10a7"
+    },
+    {
+      "bytes": 4244,
+      "path": "editorial.css",
+      "sha256": "a520e2ca9625bc39e576ec2bd7a53c6bcb177633c04a3a32c1796b0031972577"
+    },
+    {
+      "bytes": 1158,
+      "path": "engineering-standards.manifest.json",
+      "sha256": "07a6a6e390d979e672274feac1e5c1d7677c3e4e372f4ac2939f3e8b1ec3991c"
+    },
+    {
+      "bytes": 11705,
+      "path": "engineering-standards.md",
+      "sha256": "cab8da0947c33920c7afe70b61401001fb7c249710d6ab24d13465c0d57ccd64"
+    },
+    {
+      "bytes": 3034,
+      "path": "footer.css",
+      "sha256": "40de578b5bec139d247da614bf7a95ce1e126577aa01c40b0fb008fc3926cab2"
+    },
+    {
+      "bytes": 11551,
+      "path": "footer.mjs",
+      "sha256": "d53c8fd08867e6bbe2a992677343504f00c50f13490f0c39d880f9603e85d047"
+    },
+    {
+      "bytes": 2933,
+      "path": "icons.json",
+      "sha256": "4fae42dac0291fdb22acb3c37f2145cdc6d0ceb29052019be50ad11626bc1f12"
+    },
+    {
+      "bytes": 9848,
+      "path": "icons.mjs",
+      "sha256": "5685fddc1604760494c3fd78ffa8e77cda8bed014310a93a16188f9a70e204ce"
+    },
+    {
+      "bytes": 5218,
+      "path": "menubar-behaviour.mjs",
+      "sha256": "d18f1f274b356a9af28a6ccd8ed6411fd969cd5440bc2e0d6e724dfcbdea4774"
+    },
+    {
+      "bytes": 7176,
+      "path": "menubar.css",
+      "sha256": "b93292d336488ded9ff37a662bcb1819c3f8b848fa4c7cec0ba763aa913e5878"
+    },
+    {
+      "bytes": 27299,
+      "path": "menubar.mjs",
+      "sha256": "9565939f75b2cef4c4bedfd53c0ccefafaadc1590e024c26e9bbab80dd251a1d"
+    },
+    {
+      "bytes": 6514,
+      "path": "navigation.json",
+      "sha256": "6550856240e5fcd47dba53caef3d43fd52cae6541c0380e1013fa4b984e3bd43"
+    },
+    {
+      "bytes": 3120,
+      "path": "tokens.css",
+      "sha256": "39a99994321a393f583358c675d7ea246cc4b60e2907accbc86cb540d645e773"
+    },
+    {
+      "bytes": 10785,
+      "path": "tokens.json",
+      "sha256": "9cc66ea32744bcb778075efeaf802c0d8f78c54c44e04972f60ee2cb284fe3d4"
+    }
+  ],
+  "designSystemVersion": "1.0.0",
+  "generatorVersion": "1.0.0",
+  "instructions": {
+    "check": "In essexfr-design-system run: npm run check",
+    "regenerate": "In essexfr-design-system run: npm run generate",
+    "updateConsumer": "Copy dist/ artifacts to the consumer generated directory, copy dist/check-design-system.mjs to scripts/check-design-system.mjs, update design-system.lock.json and run the consumer design-system:check script."
+  },
+  "layoutContractVersion": "1.0.0",
+  "package": "design-system",
+  "schemaVersion": 1,
+  "sourceRef": "1.0.0+tree.9ea3075ed2542aa965442b9fcd6a8e4750e4c20ccf0f37da7aad2f7cc4cd7074",
+  "sourceTreeSha256": "9ea3075ed2542aa965442b9fcd6a8e4750e4c20ccf0f37da7aad2f7cc4cd7074",
+  "standardsVersion": "1.0.0",
+  "version": "1.0.0"
+}
