@@ -208,16 +208,23 @@ without `--official-manifest` must perform no network access.
 ## 14. Worker build, deploy and rollback (consumer repositories)
 
 The design system is not a Worker and has no deploy workflow. Consumer Worker
-builds/deploys stay with each repository's existing reviewed workflow:
+builds/deploys stay with each repository's existing reviewed workflow. For
+every pin update: run the consumer's existing typecheck/tests/build and
+`design-system:check` (plus the trusted CI step), and never add a production
+route, custom domain, database migration, auth/DNS/routing change or secret to
+this repository.
 
-1. Run the repository's existing typecheck/tests/build and design-system check.
-2. Preview deploy only through the repository's existing preview workflow and
-   secrets configured by the owner; never add production route/custom domain
-   or secrets to this repository.
-3. Roll back by redeploying the previous approved commit or reverting the
-   consumer PR; confirm the pin check and existing smoke tests pass.
-4. Never deploy production or change auth/DNS/routing/database as part of a
-   design-system pin update.
+| Repository         | Build / local validation                                                                                                            | Preview / production deploy                                                                                                            | Rollback                                                                                                                                                                                     |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `static-page`      | `pnpm format:check && pnpm lint:css && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e`; pin check                       | Existing `.github/workflows/preview-deploy.yml` after merge to `main` (preview Worker only); no production deploy from this repository | Revert the pin PR and rerun pin check/build/E2E; redeploy the previous approved preview commit through the existing workflow                                                                 |
+| `collections`      | `npm run typecheck && npm run test:unit && npm run build && npm run test:e2e && npm run bundle:validate`; pin check                 | Production via existing Cloudflare Workers Builds after owner-approved merge; GitHub Actions does not deploy production                | Dry-run rollback only with `npm run ci:rollback`; `--execute` only under an owner-approved incident and its safety guards; otherwise revert the pin PR and redeploy previous approved commit |
+| `essexfr-platform` | `pnpm typecheck && pnpm test && pnpm build && pnpm exec wrangler deploy --dry-run --config wrangler.preview.jsonc`; pin check       | Existing `.github/workflows/preview-deploy.yml` preview only; no production route/domain without owner approval                        | Revert the pin PR, rerun gates, redeploy previous approved preview commit through existing workflow                                                                                          |
+| `editorial-studio` | `pnpm typecheck && pnpm test && pnpm build && pnpm exec wrangler deploy --dry-run --config wrangler.preview.jsonc`; standards check | Existing `.github/workflows/preview-deploy.yml` preview only; database migrations are separate and require owner approval              | Revert the standards pin PR and redeploy previous approved preview commit; no database/content rollback is needed for a pin update                                                           |
+
+A design-system pin adds no runtime service; rolling back a pin must not touch
+another repository, database schema, Learning/Mysteries content or production
+routing. Confirm the pin check and existing smoke/E2E tests pass after any
+rollback. Never auto-merge or deploy production for a design-system change.
 
 ## 15. Phase 1 verification commands (per PR)
 
