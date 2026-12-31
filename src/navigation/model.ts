@@ -25,6 +25,7 @@ export interface ChromeLabels {
   signUp: string
   accountMenu: string
   mobileMenu: string
+  accountKicker: string
   accountHeading: string
   accountHandleFallback?: string
   community: string

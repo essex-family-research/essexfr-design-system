@@ -123,6 +123,7 @@ export const navigationConfig = {
     signUp: 'Create account',
     accountMenu: 'Account menu',
     mobileMenu: 'Menu',
+    accountKicker: 'Account',
     accountHeading: 'Your account',
     community: 'Community',
     notifications: 'Notifications',

@@ -117,9 +117,12 @@ Add a step after dependency install, before/alongside existing gates:
       --official-manifest https://raw.githubusercontent.com/essex-family-research/essexfr-design-system/v1.0.0/dist/manifest.json
 ```
 
-Use the standards manifest URL for `editorial-studio`. Existing typecheck,
-test, build, E2E, accessibility, visual and security gates must remain
-unchanged and pass.
+Use the standards manifest URL for `editorial-studio`. The official manifest
+URL must identify an immutable release reference: the protected `vX.Y.Z` tag
+after release, or an immutable canonical commit SHA containing the approved
+release artifacts before the tag is created. Never use a mutable branch URL.
+Existing typecheck, test, build, E2E, accessibility, visual and security gates
+must remain unchanged and pass.
 
 ## Phase 1 verification in each consumer
 

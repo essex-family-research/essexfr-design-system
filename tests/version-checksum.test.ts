@@ -88,6 +88,25 @@ test('every manifest checksum matches exact committed artifact bytes', () => {
   }
 })
 
+test('JSON artifacts carry metadata and regeneration instructions', () => {
+  for (const artifact of ['tokens.json', 'icons.json', 'navigation.json']) {
+    const json = readDistJson<{
+      meta: {
+        artifact: string
+        sourceRef: string
+        generatorVersion: string
+        instructions: { regenerate: string; check: string; updateConsumer: string }
+      }
+    }>(artifact)
+    assert.equal(json.meta.artifact, artifact)
+    assert.match(json.meta.sourceRef, /^1\.0\.0\+tree\.[0-9a-f]{64}$/)
+    assert.equal(json.meta.generatorVersion, GENERATOR_VERSION)
+    assert.match(json.meta.instructions.regenerate, /npm run generate/)
+    assert.match(json.meta.instructions.check, /npm run check/)
+    assert.ok(json.meta.instructions.updateConsumer.includes('design-system.lock.json'))
+  }
+})
+
 test('layout contract version is present in editorial CSS and manifest', () => {
   const manifest = readDistJson<{ layoutContractVersion: string }>('manifest.json')
   assert.equal(manifest.layoutContractVersion, '1.0.0')

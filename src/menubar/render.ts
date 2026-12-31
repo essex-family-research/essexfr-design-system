@@ -82,13 +82,13 @@ function renderAccountMega(model: ChromeModel, labels: ChromeLabels): string {
   return `<section class="mega" id="mega-account" inert>
     <div class="megaInner">
       <div>
-        <p class="kicker">Account</p>
+        <p class="kicker">${escapeHtml(labels.accountKicker)}</p>
         <span class="big" data-account-name data-default-name="${escapeAttribute(labels.accountHeading)}">${escapeHtml(display.name)}</span>
         <p class="handle" data-account-handle${handleHidden}>${escapeHtml(display.handle)}</p>
       </div>
       <div class="small">
         <p class="kicker">${escapeHtml(labels.accountHeading)}</p>
-        <a href="${safeHref(model.auth.communityUrl, 'auth.communityUrl')}">${escapeHtml(labels.notifications)}</a>
+        <a href="${safeHref(model.auth.communityUrl, 'auth.communityUrl')}">${escapeHtml(labels.notifications)} <span aria-hidden="true">&rsaquo;</span></a>
         <a href="${safeHref(model.auth.profileUrl, 'auth.profileUrl')}">${escapeHtml(labels.profile)}</a>
       </div>
       <div class="small">

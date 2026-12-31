@@ -40,6 +40,13 @@
    `https://raw.githubusercontent.com/essex-family-research/essexfr-design-system/vX.Y.Z/dist/manifest.json`
    (and the standards manifest where applicable) without any repository
    secret.
+9. Before the immutable tag exists, a consumer CI may verify against an
+   immutable commit SHA URL on the canonical repository that contains the
+   approved release commit/manifests. Never point CI at a mutable branch URL.
+   After the tag is created and verified, switch consumer CI/docs from the
+   pre-release commit SHA to the `vX.Y.Z` tag URL. If the owner merged with a
+   merge/squash commit, verify the actual release commit and its artifacts
+   first; do not assume the PR head SHA is the merged commit.
 
 ## Consumer pin
 

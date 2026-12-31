@@ -50,6 +50,7 @@ interface ArtifactMeta {
   sourceRef: string
   sourceTreeSha256: string
   generatorVersion: string
+  instructions: typeof MANIFEST_INSTRUCTIONS
 }
 
 function metaFor(artifact: string, sourceRef: string, sourceTreeSha256: string): ArtifactMeta {
@@ -62,6 +63,7 @@ function metaFor(artifact: string, sourceRef: string, sourceTreeSha256: string):
     sourceRef,
     sourceTreeSha256,
     generatorVersion: GENERATOR_VERSION,
+    instructions: MANIFEST_INSTRUCTIONS,
   }
 }
 

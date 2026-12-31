@@ -23,10 +23,13 @@ Initial Phase 1 Shared Design System Foundation.
   and Footer, preserving PR #12 relative `/maps/` and `/wills/` links.
 - Shared Menubar v11 renderer/CSS/behaviour and Footer renderer/CSS, with
   thin Astro and Worker SSR adapters; no competitor implementation and no live
-  UI wiring in Phase 1.
+  UI wiring in Phase 1. Account heading kicker/label are separately
+  configurable; the Notifications `›` caret is preserved with an accessible
+  name; Phase 2 parity notes are recorded in the Human Maintenance Guide.
 - Deterministic generator producing readable artifacts, manifest, sourceRef,
   source-tree hash, generator/layout/standards versions and SHA-256 checksums;
-  `npm run generate` and `npm run check` (drift detection).
+  `npm run generate` and `npm run check` (drift detection). JSON artifacts
+  carry `meta.instructions` for regeneration/check/consumer updates.
 - Consumer pin export (`npm run export:pin`), lock file format and local
   verifier `check-design-system.mjs` supporting optional trusted
   `--official-manifest` verification in CI without runtime repository access.

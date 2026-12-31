@@ -96,6 +96,14 @@ test('guest Menubar v11 matches labels, panels, ARIA/inert contract and active s
   assert.ok(html.includes('How to read a will'))
   assert.ok(html.includes('data-account-name data-default-name="Your account">Your account<'))
   assert.ok(html.includes('data-account-handle hidden'))
+  assert.ok(
+    html.includes('<p class="kicker">Account</p>\n        <span class="big" data-account-name'),
+  )
+  assert.ok(
+    html.includes(
+      '<a href="/community">Notifications <span aria-hidden="true">&rsaquo;</span></a>',
+    ),
+  )
   assert.ok(html.includes('<svg'))
   assert.equal(html.includes('&#9776;'), false)
   assert.equal(html.includes('\u2630'), false)
@@ -134,7 +142,12 @@ test('Menubar and Footer renderers escape untrusted session/label text', async (
       name: '<script>alert("x")</script>',
       handle: '"><img src=x onerror=alert(1)>',
     },
-    labels: { signIn: '<b>Bad</b>', signOut: '<i>Out</i>', accountHeading: '<em>Akaun</em>' },
+    labels: {
+      signIn: '<b>Bad</b>',
+      signOut: '<i>Out</i>',
+      accountKicker: '<u>K</u>',
+      accountHeading: '<em>Akaun</em>',
+    },
   }
   const html = astro.renderMenubar(hostile)
   assert.equal(html.includes('<script>'), false)
@@ -144,6 +157,7 @@ test('Menubar and Footer renderers escape untrusted session/label text', async (
   assert.ok(html.includes('&lt;i&gt;Out&lt;/i&gt;'))
   assert.ok(html.includes('&quot;&gt;&lt;img src=x onerror=alert(1)&gt;'))
   assert.ok(html.includes('data-default-name="&lt;em&gt;Akaun&lt;/em&gt;"'))
+  assert.ok(html.includes('<p class="kicker">&lt;u&gt;K&lt;/u&gt;</p>'))
   assert.ok(html.includes('<p class="kicker">&lt;em&gt;Akaun&lt;/em&gt;</p>'))
   assert.ok(astro.menubarScript.includes('data-default-name'))
 })

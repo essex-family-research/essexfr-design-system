@@ -93,6 +93,27 @@ All Menubar v11, mobile panel and account navigation come from
 - Tests: `tests/menubar-footer.test.ts` (parity, safety, adapter parity) and
   `tests/menubar-footer.test.ts` CSS/behaviour contract.
 
+Recorded Menubar/Footer differences from the static-page source to re-check in
+Phase 2 visual QA:
+
+- The burger uses the SVG `menu` icon (`renderIcon('menu')`) instead of the
+  static page's `&#9776;` glyph, per the approved icon system. The account
+  avatar uses the `account` SVG. No Unicode/emoji icon fallback is allowed.
+- The renderer adds `data-default-name` (custom account label preservation)
+  and `data-session-state` (`guest`/`authenticated`); CSS and behaviour still
+  set `body.logged` for the dormant session hook, so both states work.
+- The account heading kicker (`labels.accountKicker`, default `Account`) and
+  account label (`labels.accountHeading`, default `Your account`) are separate
+  configurable labels; the Notifications link keeps the v11 `›` caret with
+  `aria-hidden` so the accessible name stays "Notifications".
+- Auth/Community URLs come from the consumer `ChromeModel.auth`; preview or
+  production URLs are never embedded in artifacts.
+- The duplicate hidden `.foot-links` nav is not recreated; the Explore/About/
+  Sources columns remain the single Footer link presentation.
+- `.site-header + .page-behind` blur rules live in `menubar.css` (static-page
+  kept them in `global.css`); consumers adopting shared chrome must not load
+  duplicate rules. PR #12 relative `/maps/` and `/wills/` links are preserved.
+
 ## 7. Edit Footer
 
 - Markup: `src/footer/render.ts`; CSS: `src/footer/footer.css`; content/links:
@@ -132,7 +153,10 @@ npm run verify     # format + CSS lint + tests + drift check
 ```
 
 `npm run check` fails on missing, modified, stale or extra files in `dist/`,
-and on manifest/checksum/version/header mismatch.
+and on manifest/checksum/version/header mismatch. `tokens.json`, `icons.json`
+and `navigation.json` include `meta.instructions` with the regenerate, check
+and consumer-update commands; `manifest.json` and
+`engineering-standards.manifest.json` carry the same instructions.
 
 ## 10. Release a new design-system version
 
