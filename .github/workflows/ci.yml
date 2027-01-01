@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install pinned dev tooling
+        run: npm ci --ignore-scripts
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: CSS lint
+        run: npm run lint:css
+
+      - name: Build TypeScript
+        run: npm run build
+
+      - name: Unit and validation tests
+        run: node --test build/tests/*.test.js
+
+      - name: Canonical drift, manifest and checksum check
+        run: npm run check
